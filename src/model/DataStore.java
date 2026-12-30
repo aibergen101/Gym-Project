@@ -18,7 +18,6 @@ public class DataStore {
     private final List<Course> courses = new ArrayList<>();
     private final List<Registration> registrations = new ArrayList<>();
     private final List<DataListener> listeners = new ArrayList<>();
-    private boolean unsaved = false;
 
     private DataStore() {
     }
@@ -137,32 +136,7 @@ public class DataStore {
         return new ArrayList<>(registrations);
     }
 
-    /** Checks the places in the course and the credit limit of the student. */
-    public void addRegistration(Registration registration) throws InvalidRegistrationException {
-        Student student = registration.getStudent();
-        Course course = registration.getCourse();
-        int studentsInCourse = 0;
-        int creditsOfStudent = 0;
-
-        for (Registration other : registrations) {
-            if (other.getStudent() == student && other.getCourse() == course) {
-                throw new InvalidRegistrationException("The student is already registered for " + course.getCode() + ".");
-            }
-            if (other.getCourse() == course) {
-                studentsInCourse++;
-            }
-            if (other.getStudent() == student) {
-                creditsOfStudent += other.getCourse().getCredits();
-            }
-        }
-
-        if (studentsInCourse >= course.getCapacity()) {
-            throw new InvalidRegistrationException("Course " + course.getCode() + " is full.");
-        }
-        if (creditsOfStudent + course.getCredits() > student.getCreditLimit()) {
-            throw new InvalidRegistrationException("The credit limit of the student is " + student.getCreditLimit()
-                    + ", and " + creditsOfStudent + " credits are already used.");
-        }
+    public void addRegistration(Registration registration) {
         registrations.add(registration);
         dataChanged();
     }
@@ -179,18 +153,8 @@ public class DataStore {
     }
 
     private void dataChanged() {
-        unsaved = true;
         for (DataListener listener : listeners) {
             listener.onDataChanged();
         }
-    }
-
-    /** True if something changed after the last save or load. */
-    public boolean isUnsaved() {
-        return unsaved;
-    }
-
-    public void setUnsaved(boolean unsaved) {
-        this.unsaved = unsaved;
     }
 }

@@ -20,7 +20,6 @@ public class FileStorage {
     private static final String REGISTRATIONS = "registrations.csv";
 
     private final DataStore store = DataStore.getInstance();
-    private final List<String> errors = new ArrayList<>();
 
     public void save() throws IOException {
         Files.createDirectories(FOLDER);
@@ -28,22 +27,18 @@ public class FileStorage {
         writeFile(INSTRUCTORS, store.getInstructors());
         writeFile(COURSES, store.getCourses());
         writeFile(REGISTRATIONS, store.getRegistrations());
-        store.setUnsaved(false);
     }
 
     /**
-     * Loads all files and returns the list of errors. A wrong line is skipped.
+     * Loads all files. A wrong line is skipped.
      * The order is important: a course needs its instructor, and a registration
      * needs its student and course.
      */
-    public List<String> load() {
-        errors.clear();
+    public void load() {
         loadStudents();
         loadInstructors();
         loadCourses();
         loadRegistrations();
-        store.setUnsaved(false);
-        return errors;
     }
 
     /** Works for every module, because all of them implement CsvRecord. */
@@ -55,7 +50,7 @@ public class FileStorage {
         Files.write(FOLDER.resolve(fileName), lines);
     }
 
-    /** Returns the lines of the file, or an empty list if there is no file. */
+    /** Returns the lines of the file, or an empty list if the file is missing or cannot be read. */
     private List<String> readFile(String fileName) {
         List<String> lines = new ArrayList<>();
         Path file = FOLDER.resolve(fileName);
@@ -67,7 +62,7 @@ public class FileStorage {
                     }
                 }
             } catch (IOException e) {
-                errors.add(fileName + ": the file cannot be read");
+                lines.clear();
             }
         }
         return lines;
@@ -85,7 +80,7 @@ public class FileStorage {
                     throw new InvalidStudentException("Wrong line format.");
                 }
             } catch (InvalidStudentException | NumberFormatException e) {
-                addError(STUDENTS, line, e);
+                // wrong line, go to the next one
             }
         }
     }
@@ -104,7 +99,7 @@ public class FileStorage {
                     throw new InvalidInstructorException("Wrong line format.");
                 }
             } catch (InvalidInstructorException | NumberFormatException e) {
-                addError(INSTRUCTORS, line, e);
+                // wrong line, go to the next one
             }
         }
     }
@@ -123,7 +118,7 @@ public class FileStorage {
                     throw new InvalidCourseException("Wrong line format.");
                 }
             } catch (InvalidCourseException | NumberFormatException e) {
-                addError(COURSES, line, e);
+                // wrong line, go to the next one
             }
         }
     }
@@ -142,12 +137,8 @@ public class FileStorage {
                     throw new InvalidRegistrationException("Wrong line format.");
                 }
             } catch (InvalidRegistrationException | NumberFormatException e) {
-                addError(REGISTRATIONS, line, e);
+                // wrong line, go to the next one
             }
         }
-    }
-
-    private void addError(String fileName, String line, Exception e) {
-        errors.add(fileName + ": " + line + " (" + e.getMessage() + ")");
     }
 }
