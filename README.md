@@ -1,50 +1,57 @@
-# Gym
+# Course Registration
 
-CMPE313 / ISYE313 Object Oriented Programming, Fall 2026/2027, Term Project.
+CMPE313 / ISYE313 Object Oriented Programming, Fall 2026/2027, Term Project
 
-A JavaFX desktop application that manages the memberships and trainings of a gym.
-The user can add, view, delete and save data.
+A JavaFX program for the course registration of a university. The user can add, view,
+delete and save students, instructors, courses and registrations.
 
-## Team
+## Team 46
 
 | Student ID | Name | Modules |
 |---|---|---|
-| TODO_STUDENT_ID | TODO_NAME_SURNAME | Membership, Training |
+| (in the Moodle ZIP) | Nurmukhammed Zholymbek | Student, Instructor, Course, Registration |
 
-The project is done by one student with the permission of the instructor.
+I did the project alone with the permission of the instructor.
+
+## Modules
 
 | Module | Classes | Different behavior |
 |---|---|---|
-| Membership | `Membership` (abstract) → `UnlimitedMembership`, `VisitPackMembership` | `calculatePrice()` |
-| Training | `Training` (abstract) → `PersonalTraining`, `GroupTraining` | `calculateCost()` |
+| Student | `Student` (abstract) → `UndergraduateStudent`, `GraduateStudent` | `getCreditLimit()`: depends on the GPA / on the assistant hours |
+| Instructor | `Instructor` (abstract) → `FullTimeInstructor`, `PartTimeInstructor` | `calculateSalary()`: base salary with a bonus / hours × rate |
+| Course | `Course` (abstract) → `LectureCourse`, `LabCourse` | `getCapacity()`: 90% of the seats / 2 students per computer, at most 30 |
+| Registration | `Registration` (abstract) → `RegularRegistration`, `RetakeRegistration` | `calculateFee()`: price minus scholarship / price by attempt |
 
-## How to run in Eclipse
+## How to run
 
-1. File → Import → General → Existing Projects into Workspace, then select this folder.
-2. Open `src/application/Main.java` and choose Run As → Java Application.
+Java 17 or newer on Windows is needed. The JavaFX files are in the `lib` folder.
 
-Java 17 or newer and Windows are needed. The JavaFX 21 files for Windows are already in the
-`lib` folder, so no VM arguments are needed. The console shows the warning
-"Unsupported JavaFX configuration"; the program works normally with it.
+Eclipse: File → Import → Existing Projects into Workspace, select this folder, then run
+`src/app/Main.java` as a Java Application.
 
-## Files
+Terminal, from this folder:
 
-- `src`: the source code
-- `data/memberships.csv`, `data/trainings.csv`: sample data, loaded when the program starts
-- `uml-class-diagram.png`: UML class diagram
+```
+javac -encoding UTF-8 -cp "lib/*" -d bin src/app/*.java src/model/*.java src/view/*.java
+java -cp "bin;lib/*" app.Main
+```
+
+The warning "Unsupported JavaFX configuration" in the console is normal.
+
+Sample data is in the `data` folder. The class diagram is `uml-class-diagram.png`.
 
 ## Requirement map
 
 | Req. | Where |
 |---|---|
-| R1 Encapsulation | All fields in all classes are private. Validation is in the setters, and the constructors call them: `model/Membership.java` (`setMemberName()`, `setAge()`), `model/UnlimitedMembership.java` (`setMonths()`), `model/VisitPackMembership.java` (`setVisits()`), `model/Training.java` (`setTitle()`, `setTrainerName()`, `setDurationMinutes()`), `model/PersonalTraining.java` (`setHourlyRate()`), `model/GroupTraining.java` (`setPricePerPerson()`, `setParticipants()`) |
-| R2 Inheritance and abstraction | `model/Membership.java` (abstract) with `UnlimitedMembership`, `VisitPackMembership`; `model/Training.java` (abstract) with `PersonalTraining`, `GroupTraining`. Every subclass constructor calls `super(...)` |
-| R3 Polymorphism | `view/MembershipTab.java`, method `updateTotal()`: loop over `List<Membership>`, calls `calculatePrice()`. `view/TrainingTab.java`, method `updateTotal()`: loop over `List<Training>`, calls `calculateCost()` |
-| R4 Interface | `model/Billable.java`, implemented by `Membership` and `Training`; used in `view/GymApp.java`, method `dataChanged()` |
-| R5 Collections and generics | `model/DataStore.java`: `ArrayList` fields `memberships`, `trainings`, `observers` |
-| R6 Exceptions | `model/InvalidMembershipException.java`: thrown in the setters of the Membership classes, caught in `view/MembershipTab.java`, `onAdd()`. `model/InvalidTrainingException.java`: thrown in the setters of the Training classes, caught in `view/TrainingTab.java`, `onAdd()`. Both are shown in an Alert by `showError()` |
-| R7 File I/O | `model/FileManager.java` (`saveMemberships()`, `saveTrainings()`, `loadMemberships()`, `loadTrainings()`), called from `save()` and `load()` in `model/DataStore.java`. A missing file is handled in `readLines()` |
-| R8 JavaFX GUI | `view/GymApp.java`, `start()`: TabPane. `view/MembershipTab.java` and `view/TrainingTab.java`: form (`createForm()`), TableView (`createTable()`), Add and Delete buttons with lambda handlers |
-| R9 MVC | `model` package has no javafx imports; GUI classes are in the `view` package |
-| R10 Singleton and Observer | Singleton: `model/DataStore.java`, private constructor and `getInstance()`. Observer: `model/DataObserver.java`, `notifyObservers()` in `DataStore`; observers are registered in `view/GymApp.java`, `start()`, and updated in the `dataChanged()` methods |
-| R11 UML class diagram | `uml-class-diagram.png` |
+| R1 | All fields in `model` are private. The setters check the data and the constructors call the setters, for example `model/Student.java`, `setStudentNo()`, `setFullName()` |
+| R2 | `model/Student.java`, `model/Instructor.java`, `model/Course.java`, `model/Registration.java` are abstract, each has 2 subclasses (table above). The subclass constructors call `super(...)` |
+| R3 | Method `updateTotal()` in each tab: `view/StudentTab.java` loops over `List<Student>` and calls `getCreditLimit()`; `view/InstructorTab.java`, `List<Instructor>`, `calculateSalary()`; `view/CourseTab.java`, `List<Course>`, `getCapacity()`; `view/RegistrationTab.java`, `List<Registration>`, `calculateFee()` |
+| R4 | `model/CsvRecord.java`, implemented by `Student`, `Instructor`, `Course`, `Registration`; used in `model/FileStorage.java`, `writeFile()` |
+| R5 | `model/DataStore.java`: `ArrayList` fields `students`, `instructors`, `courses`, `registrations`, `listeners` with generic types |
+| R6 | `model/InvalidStudentException.java`, `InvalidInstructorException.java`, `InvalidCourseException.java`, `InvalidRegistrationException.java`. Thrown in the setters of the module and in `model/DataStore.java`; caught in `onAdd()` of the tab of the module (and in `onDelete()` of the Student, Instructor and Course tabs), shown by `view/Dialogs.java`, `showError()` |
+| R7 | `model/FileStorage.java`, `save()` and `load()`, called in `view/MainWindow.java`. A missing file is checked in `readFile()` |
+| R8 | `view/MainWindow.java`, `start()`: TabPane with 4 tabs. Each tab class has the form and buttons in `createForm()` and the TableView columns in `createColumns()`. Event handlers are lambdas |
+| R9 | Package `model` has no javafx imports. GUI classes are in the package `view` |
+| R10 | Singleton: `model/DataStore.java`, private constructor and `getInstance()`. Observer: `model/DataListener.java`; `DataStore.dataChanged()` calls `onDataChanged()` of every tab; the tabs are added in `view/MainWindow.java`, `start()` |
+| R11 | `uml-class-diagram.png`, `README.md` |
