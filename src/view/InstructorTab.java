@@ -22,9 +22,7 @@ import model.Instructor;
 import model.InvalidInstructorException;
 import model.PartTimeInstructor;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class InstructorTab extends Tab implements DataListener {
 
     private static final String FULL_TIME = "Full-time";

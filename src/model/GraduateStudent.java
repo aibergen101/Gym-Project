@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class GraduateStudent extends Student {
 
     private static final int FULL_LIMIT = 12;

@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class LectureCourse extends Course {
 
     private int roomSeats;

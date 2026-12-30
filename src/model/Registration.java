@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public abstract class Registration implements CsvRecord {
 
     private static final int PRICE_PER_CREDIT = 50;

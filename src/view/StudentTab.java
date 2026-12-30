@@ -21,9 +21,7 @@ import model.InvalidStudentException;
 import model.Student;
 import model.UndergraduateStudent;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class StudentTab extends Tab implements DataListener {
 
     private static final String UNDERGRADUATE = "Undergraduate";

@@ -13,9 +13,7 @@ import javafx.stage.Stage;
 import model.DataStore;
 import model.FileStorage;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class MainWindow extends Application {
 
     private final DataStore store = DataStore.getInstance();

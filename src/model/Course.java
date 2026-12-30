@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public abstract class Course implements CsvRecord {
 
     private String code;

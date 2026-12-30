@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class LabCourse extends Course {
 
     private static final int STUDENTS_PER_COMPUTER = 2;

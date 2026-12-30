@@ -22,9 +22,7 @@ import model.InvalidCourseException;
 import model.LabCourse;
 import model.LectureCourse;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class CourseTab extends Tab implements DataListener {
 
     private static final String LECTURE = "Lecture";

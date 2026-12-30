@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class FullTimeInstructor extends Instructor {
 
     private static final int BONUS_PER_YEAR = 2;

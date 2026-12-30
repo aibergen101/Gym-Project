@@ -24,9 +24,7 @@ import model.RegularRegistration;
 import model.RetakeRegistration;
 import model.Student;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class RegistrationTab extends Tab implements DataListener {
 
     private static final String REGULAR = "Regular";

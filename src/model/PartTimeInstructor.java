@@ -1,8 +1,6 @@
 package model;
 
-/**
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class PartTimeInstructor extends Instructor {
 
     private static final int WEEKS_IN_MONTH = 4;
