@@ -23,8 +23,6 @@ import model.InvalidInstructorException;
 import model.PartTimeInstructor;
 
 /**
- * Tab of the Instructor module.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class InstructorTab extends Tab implements DataListener {

@@ -1,8 +1,6 @@
 package model;
 
 /**
- * Wrong registration data.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class InvalidRegistrationException extends Exception {

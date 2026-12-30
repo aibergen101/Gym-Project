@@ -1,8 +1,6 @@
 package model;
 
 /**
- * Base class of the Instructor module.
- *
  * @author Nurmukhammed Zholymbek
  */
 public abstract class Instructor implements CsvRecord {
@@ -15,7 +13,6 @@ public abstract class Instructor implements CsvRecord {
         setFullName(fullName);
     }
 
-    /** Salary for one month. */
     public abstract double calculateSalary();
 
     public abstract String getType();
@@ -39,13 +36,12 @@ public abstract class Instructor implements CsvRecord {
         if (fullName == null || fullName.isBlank()) {
             throw new InvalidInstructorException("Instructor name is empty.");
         }
-        if (fullName.contains(",")) { // comma is the separator in the file
+        if (fullName.contains(",")) {
             throw new InvalidInstructorException("Instructor name cannot contain a comma.");
         }
         this.fullName = fullName.trim();
     }
 
-    /** Text for the instructor list in the Courses tab. */
     @Override
     public String toString() {
         return staffNo + " " + fullName;

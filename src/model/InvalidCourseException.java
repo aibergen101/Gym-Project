@@ -1,8 +1,6 @@
 package model;
 
 /**
- * Wrong course data.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class InvalidCourseException extends Exception {

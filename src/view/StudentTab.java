@@ -22,8 +22,6 @@ import model.Student;
 import model.UndergraduateStudent;
 
 /**
- * Tab of the Student module.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class StudentTab extends Tab implements DataListener {

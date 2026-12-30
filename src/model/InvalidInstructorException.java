@@ -1,8 +1,6 @@
 package model;
 
 /**
- * Wrong instructor data.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class InvalidInstructorException extends Exception {

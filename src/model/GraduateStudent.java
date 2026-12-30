@@ -1,8 +1,6 @@
 package model;
 
 /**
- * A graduate student can also work as an assistant. More work means fewer credits.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class GraduateStudent extends Student {
@@ -16,7 +14,6 @@ public class GraduateStudent extends Student {
         setAssistantHours(assistantHours);
     }
 
-    /** One credit less for every 2 hours of assistant work per week. */
     @Override
     public int getCreditLimit() {
         return FULL_LIMIT - assistantHours / 2;

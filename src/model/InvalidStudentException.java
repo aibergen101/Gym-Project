@@ -1,8 +1,6 @@
 package model;
 
 /**
- * Wrong student data.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class InvalidStudentException extends Exception {

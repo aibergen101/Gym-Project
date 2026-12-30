@@ -1,8 +1,6 @@
 package model;
 
 /**
- * A course in a normal classroom.
- *
  * @author Nurmukhammed Zholymbek
  */
 public class LectureCourse extends Course {
@@ -15,7 +13,6 @@ public class LectureCourse extends Course {
         setRoomSeats(roomSeats);
     }
 
-    /** 10% of the seats stay free, the result is rounded down. */
     @Override
     public int getCapacity() {
         return roomSeats * 90 / 100;
