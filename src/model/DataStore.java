@@ -1,104 +1,196 @@
 package model;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
- * Singleton that keeps all the data of the application and notifies the
- * observers when the data changes.
+ * Keeps all the lists of the application. There is only one DataStore (Singleton).
+ * It tells the listeners about every change (Observer).
  *
- * @author TODO_NAME_SURNAME
+ * @author Nurmukhammed Zholymbek
  */
 public class DataStore {
 
-    private static final DataStore INSTANCE = new DataStore();
+    private static DataStore instance;
 
-    private final List<Membership> memberships = new ArrayList<>();
-    private final List<Training> trainings = new ArrayList<>();
-    private final List<DataObserver> observers = new ArrayList<>();
-    private final FileManager fileManager = new FileManager();
-    private boolean changed = false;
+    private final List<Student> students = new ArrayList<>();
+    private final List<Instructor> instructors = new ArrayList<>();
+    private final List<Course> courses = new ArrayList<>();
+    private final List<Registration> registrations = new ArrayList<>();
+    private final List<DataListener> listeners = new ArrayList<>();
+    private boolean unsaved = false;
 
     private DataStore() {
     }
 
     public static DataStore getInstance() {
-        return INSTANCE;
+        if (instance == null) {
+            instance = new DataStore();
+        }
+        return instance;
     }
 
-    /** The returned list is read-only: data is changed only by the add/remove methods. */
-    public List<Membership> getMemberships() {
-        return Collections.unmodifiableList(memberships);
+    // ----- students -----
+
+    /** The get methods return a copy, so the lists can be changed only in this class. */
+    public List<Student> getStudents() {
+        return new ArrayList<>(students);
     }
 
-    public List<Training> getTrainings() {
-        return Collections.unmodifiableList(trainings);
+    public Student findStudent(String studentNo) {
+        for (Student student : students) {
+            if (student.getStudentNo().equals(studentNo)) {
+                return student;
+            }
+        }
+        return null;
     }
 
-    /** Objects of both modules in one list, seen through the common interface. */
-    public List<Billable> getBillables() {
-        List<Billable> billables = new ArrayList<>();
-        billables.addAll(memberships);
-        billables.addAll(trainings);
-        return billables;
+    public void addStudent(Student student) throws InvalidStudentException {
+        if (findStudent(student.getStudentNo()) != null) {
+            throw new InvalidStudentException("Student number " + student.getStudentNo() + " already exists.");
+        }
+        students.add(student);
+        dataChanged();
     }
 
-    public void addMembership(Membership membership) {
-        memberships.add(membership);
-        changed = true;
-        notifyObservers();
+    public void deleteStudent(Student student) throws InvalidStudentException {
+        for (Registration registration : registrations) {
+            if (registration.getStudent() == student) {
+                throw new InvalidStudentException("This student has registrations. Delete them first.");
+            }
+        }
+        students.remove(student);
+        dataChanged();
     }
 
-    public void removeMembership(Membership membership) {
-        memberships.remove(membership);
-        changed = true;
-        notifyObservers();
+    // ----- instructors -----
+
+    public List<Instructor> getInstructors() {
+        return new ArrayList<>(instructors);
     }
 
-    public void addTraining(Training training) {
-        trainings.add(training);
-        changed = true;
-        notifyObservers();
+    public Instructor findInstructor(int staffNo) {
+        for (Instructor instructor : instructors) {
+            if (instructor.getStaffNo() == staffNo) {
+                return instructor;
+            }
+        }
+        return null;
     }
 
-    public void removeTraining(Training training) {
-        trainings.remove(training);
-        changed = true;
-        notifyObservers();
+    public void addInstructor(Instructor instructor) throws InvalidInstructorException {
+        if (findInstructor(instructor.getStaffNo()) != null) {
+            throw new InvalidInstructorException("Staff number " + instructor.getStaffNo() + " already exists.");
+        }
+        instructors.add(instructor);
+        dataChanged();
     }
 
-    public void addObserver(DataObserver observer) {
-        observers.add(observer);
+    public void deleteInstructor(Instructor instructor) throws InvalidInstructorException {
+        for (Course course : courses) {
+            if (course.getInstructor() == instructor) {
+                throw new InvalidInstructorException("This instructor teaches " + course.getCode()
+                        + ". Delete the course first.");
+            }
+        }
+        instructors.remove(instructor);
+        dataChanged();
     }
 
-    private void notifyObservers() {
-        for (DataObserver observer : observers) {
-            observer.dataChanged();
+    // ----- courses -----
+
+    public List<Course> getCourses() {
+        return new ArrayList<>(courses);
+    }
+
+    public Course findCourse(String code) {
+        for (Course course : courses) {
+            if (course.getCode().equals(code)) {
+                return course;
+            }
+        }
+        return null;
+    }
+
+    public void addCourse(Course course) throws InvalidCourseException {
+        if (findCourse(course.getCode()) != null) {
+            throw new InvalidCourseException("Course " + course.getCode() + " already exists.");
+        }
+        courses.add(course);
+        dataChanged();
+    }
+
+    public void deleteCourse(Course course) throws InvalidCourseException {
+        for (Registration registration : registrations) {
+            if (registration.getCourse() == course) {
+                throw new InvalidCourseException("This course has registrations. Delete them first.");
+            }
+        }
+        courses.remove(course);
+        dataChanged();
+    }
+
+    // ----- registrations -----
+
+    public List<Registration> getRegistrations() {
+        return new ArrayList<>(registrations);
+    }
+
+    /** Checks the places in the course and the credit limit of the student. */
+    public void addRegistration(Registration registration) throws InvalidRegistrationException {
+        Student student = registration.getStudent();
+        Course course = registration.getCourse();
+        int studentsInCourse = 0;
+        int creditsOfStudent = 0;
+
+        for (Registration other : registrations) {
+            if (other.getStudent() == student && other.getCourse() == course) {
+                throw new InvalidRegistrationException("The student is already registered for " + course.getCode() + ".");
+            }
+            if (other.getCourse() == course) {
+                studentsInCourse++;
+            }
+            if (other.getStudent() == student) {
+                creditsOfStudent += other.getCourse().getCredits();
+            }
+        }
+
+        if (studentsInCourse >= course.getCapacity()) {
+            throw new InvalidRegistrationException("Course " + course.getCode() + " is full.");
+        }
+        if (creditsOfStudent + course.getCredits() > student.getCreditLimit()) {
+            throw new InvalidRegistrationException("The credit limit of the student is " + student.getCreditLimit()
+                    + ", and " + creditsOfStudent + " credits are already used.");
+        }
+        registrations.add(registration);
+        dataChanged();
+    }
+
+    public void deleteRegistration(Registration registration) {
+        registrations.remove(registration);
+        dataChanged();
+    }
+
+    // ----- observer -----
+
+    public void addListener(DataListener listener) {
+        listeners.add(listener);
+    }
+
+    private void dataChanged() {
+        unsaved = true;
+        for (DataListener listener : listeners) {
+            listener.onDataChanged();
         }
     }
 
-    /** True when there are changes that are not saved yet. */
-    public boolean isChanged() {
-        return changed;
+    /** True if something changed after the last save or load. */
+    public boolean isUnsaved() {
+        return unsaved;
     }
 
-    public void save() throws IOException {
-        fileManager.saveMemberships(memberships);
-        fileManager.saveTrainings(trainings);
-        changed = false;
-    }
-
-    /** Loads all files. Returns the problems found (empty list = no problems). */
-    public List<String> load() {
-        List<String> problems = new ArrayList<>();
-        memberships.clear();
-        memberships.addAll(fileManager.loadMemberships(problems));
-        trainings.clear();
-        trainings.addAll(fileManager.loadTrainings(problems));
-        changed = false;
-        notifyObservers();
-        return problems;
+    public void setUnsaved(boolean unsaved) {
+        this.unsaved = unsaved;
     }
 }
