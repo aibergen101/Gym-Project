@@ -1,10 +1,6 @@
 package model;
 
-/**
- * The credit limit of an undergraduate student depends on the GPA.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class UndergraduateStudent extends Student {
 
     private double gpa;
@@ -40,7 +36,6 @@ public class UndergraduateStudent extends Student {
     }
 
     public void setGpa(double gpa) throws InvalidStudentException {
-        // parseDouble accepts the text "NaN", so it is checked too
         if (Double.isNaN(gpa) || gpa < 0 || gpa > 4) {
             throw new InvalidStudentException("GPA must be between 0.0 and 4.0.");
         }

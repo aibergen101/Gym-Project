@@ -1,10 +1,6 @@
 package model;
 
-/**
- * Base class of the Student module.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public abstract class Student implements CsvRecord {
 
     private String studentNo;
@@ -15,7 +11,6 @@ public abstract class Student implements CsvRecord {
         setFullName(fullName);
     }
 
-    /** How many credits the student may take in one semester. */
     public abstract int getCreditLimit();
 
     public abstract String getType();
@@ -39,13 +34,12 @@ public abstract class Student implements CsvRecord {
         if (fullName == null || fullName.isBlank()) {
             throw new InvalidStudentException("Student name is empty.");
         }
-        if (fullName.contains(",")) { // comma is the separator in the file
+        if (fullName.contains(",")) {
             throw new InvalidStudentException("Student name cannot contain a comma.");
         }
         this.fullName = fullName.trim();
     }
 
-    /** Text for the student list in the Registrations tab. */
     @Override
     public String toString() {
         return studentNo + " " + fullName;

@@ -1,10 +1,6 @@
 package model;
 
-/**
- * A course in a computer laboratory.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class LabCourse extends Course {
 
     private static final int STUDENTS_PER_COMPUTER = 2;
@@ -18,7 +14,6 @@ public class LabCourse extends Course {
         setComputers(computers);
     }
 
-    /** Two students share one computer, but a lab group is never bigger than 30. */
     @Override
     public int getCapacity() {
         return Math.min(computers * STUDENTS_PER_COMPUTER, MAX_GROUP);

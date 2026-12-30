@@ -1,10 +1,6 @@
 package model;
 
-/**
- * Is paid only for the hours of teaching.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class PartTimeInstructor extends Instructor {
 
     private static final int WEEKS_IN_MONTH = 4;
@@ -19,7 +15,6 @@ public class PartTimeInstructor extends Instructor {
         setWeeklyHours(weeklyHours);
     }
 
-    /** Hourly rate multiplied by the hours of 4 weeks. */
     @Override
     public double calculateSalary() {
         return hourlyRate * weeklyHours * WEEKS_IN_MONTH;

@@ -22,11 +22,7 @@ import model.InvalidCourseException;
 import model.LabCourse;
 import model.LectureCourse;
 
-/**
- * Tab of the Course module.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class CourseTab extends Tab implements DataListener {
 
     private static final String LECTURE = "Lecture";
@@ -159,7 +155,6 @@ public class CourseTab extends Tab implements DataListener {
         updateTotal();
     }
 
-    /** Fills the list again and keeps the selected instructor if it was not deleted. */
     private void updateInstructorBox() {
         Instructor selected = instructorBox.getValue();
         List<Instructor> instructors = store.getInstructors();

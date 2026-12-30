@@ -1,14 +1,10 @@
 package model;
 
-/**
- * Gets a fixed salary and a bonus for the years of work.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class FullTimeInstructor extends Instructor {
 
-    private static final int BONUS_PER_YEAR = 2; // percent
-    private static final int MAX_BONUS = 20; // percent
+    private static final int BONUS_PER_YEAR = 2;
+    private static final int MAX_BONUS = 20;
 
     private int baseSalary;
     private int yearsOfWork;
@@ -20,7 +16,6 @@ public class FullTimeInstructor extends Instructor {
         setYearsOfWork(yearsOfWork);
     }
 
-    /** Base salary plus 2% for each year, but not more than 20%. */
     @Override
     public double calculateSalary() {
         int bonus = Math.min(yearsOfWork * BONUS_PER_YEAR, MAX_BONUS);

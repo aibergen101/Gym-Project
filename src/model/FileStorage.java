@@ -6,11 +6,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Saves the DataStore to CSV files in the "data" folder and loads it back.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class FileStorage {
 
     private static final Path FOLDER = Path.of("data");
@@ -29,11 +25,6 @@ public class FileStorage {
         writeFile(REGISTRATIONS, store.getRegistrations());
     }
 
-    /**
-     * Loads all files. A wrong line is skipped.
-     * The order is important: a course needs its instructor, and a registration
-     * needs its student and course.
-     */
     public void load() {
         loadStudents();
         loadInstructors();
@@ -41,7 +32,6 @@ public class FileStorage {
         loadRegistrations();
     }
 
-    /** Works for every module, because all of them implement CsvRecord. */
     private void writeFile(String fileName, List<? extends CsvRecord> records) throws IOException {
         List<String> lines = new ArrayList<>();
         for (CsvRecord record : records) {
@@ -50,7 +40,6 @@ public class FileStorage {
         Files.write(FOLDER.resolve(fileName), lines);
     }
 
-    /** Returns the lines of the file, or an empty list if the file is missing or cannot be read. */
     private List<String> readFile(String fileName) {
         List<String> lines = new ArrayList<>();
         Path file = FOLDER.resolve(fileName);
@@ -80,7 +69,7 @@ public class FileStorage {
                     throw new InvalidStudentException("Wrong line format.");
                 }
             } catch (InvalidStudentException | NumberFormatException e) {
-                // wrong line, go to the next one
+                continue;
             }
         }
     }
@@ -99,7 +88,7 @@ public class FileStorage {
                     throw new InvalidInstructorException("Wrong line format.");
                 }
             } catch (InvalidInstructorException | NumberFormatException e) {
-                // wrong line, go to the next one
+                continue;
             }
         }
     }
@@ -118,7 +107,7 @@ public class FileStorage {
                     throw new InvalidCourseException("Wrong line format.");
                 }
             } catch (InvalidCourseException | NumberFormatException e) {
-                // wrong line, go to the next one
+                continue;
             }
         }
     }
@@ -137,7 +126,7 @@ public class FileStorage {
                     throw new InvalidRegistrationException("Wrong line format.");
                 }
             } catch (InvalidRegistrationException | NumberFormatException e) {
-                // wrong line, go to the next one
+                continue;
             }
         }
     }

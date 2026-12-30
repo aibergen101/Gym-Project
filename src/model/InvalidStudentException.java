@@ -1,10 +1,6 @@
 package model;
 
-/**
- * Wrong student data.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class InvalidStudentException extends Exception {
 
     private static final long serialVersionUID = 1L;

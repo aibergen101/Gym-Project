@@ -1,20 +1,15 @@
 package model;
 
-/**
- * The student takes the course for the first time and can use a scholarship.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class RegularRegistration extends Registration {
 
-    private int scholarship; // percent
+    private int scholarship;
 
     public RegularRegistration(Student student, Course course, int scholarship) throws InvalidRegistrationException {
         super(student, course);
         setScholarship(scholarship);
     }
 
-    /** Full price minus the scholarship. */
     @Override
     public double calculateFee() {
         return getFullPrice() * (100 - scholarship) / 100.0;

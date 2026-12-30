@@ -1,10 +1,6 @@
 package model;
 
-/**
- * The student failed the course before and takes it again. No scholarship here.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class RetakeRegistration extends Registration {
 
     private int attempt;
@@ -14,7 +10,6 @@ public class RetakeRegistration extends Registration {
         setAttempt(attempt);
     }
 
-    /** The second attempt costs half of the price, the next attempts cost the full price. */
     @Override
     public double calculateFee() {
         if (attempt == 2) {

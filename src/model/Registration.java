@@ -1,10 +1,6 @@
 package model;
 
-/**
- * Base class of the Registration module. It connects one student with one course.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public abstract class Registration implements CsvRecord {
 
     private static final int PRICE_PER_CREDIT = 50;
@@ -17,12 +13,10 @@ public abstract class Registration implements CsvRecord {
         setCourse(course);
     }
 
-    /** The money that the student pays for this course. */
     public abstract double calculateFee();
 
     public abstract String getType();
 
-    /** Price of the course without any discount. */
     protected int getFullPrice() {
         return course.getCredits() * PRICE_PER_CREDIT;
     }

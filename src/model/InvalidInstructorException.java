@@ -1,10 +1,6 @@
 package model;
 
-/**
- * Wrong instructor data.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class InvalidInstructorException extends Exception {
 
     private static final long serialVersionUID = 1L;

@@ -3,11 +3,7 @@ package view;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
-/**
- * Message windows that are used in all tabs.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class Dialogs {
 
     private Dialogs() {

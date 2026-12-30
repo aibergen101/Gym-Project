@@ -13,11 +13,7 @@ import javafx.stage.Stage;
 import model.DataStore;
 import model.FileStorage;
 
-/**
- * Main window with one tab for each module.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class MainWindow extends Application {
 
     private final DataStore store = DataStore.getInstance();
@@ -30,7 +26,6 @@ public class MainWindow extends Application {
         CourseTab courseTab = new CourseTab();
         RegistrationTab registrationTab = new RegistrationTab();
 
-        // every tab listens to the store and updates its table
         store.addListener(studentTab);
         store.addListener(instructorTab);
         store.addListener(courseTab);

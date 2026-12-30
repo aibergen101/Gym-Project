@@ -24,11 +24,7 @@ import model.RegularRegistration;
 import model.RetakeRegistration;
 import model.Student;
 
-/**
- * Tab of the Registration module.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class RegistrationTab extends Tab implements DataListener {
 
     private static final String REGULAR = "Regular";
@@ -145,7 +141,6 @@ public class RegistrationTab extends Tab implements DataListener {
         updateTotal();
     }
 
-    /** Fills both lists again and keeps the selected values if they were not deleted. */
     private void updateBoxes() {
         Student selectedStudent = studentBox.getValue();
         List<Student> students = store.getStudents();

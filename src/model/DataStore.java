@@ -3,12 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Keeps all the lists of the application. There is only one DataStore (Singleton).
- * It tells the listeners about every change (Observer).
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public class DataStore {
 
     private static DataStore instance;
@@ -29,9 +24,6 @@ public class DataStore {
         return instance;
     }
 
-    // ----- students -----
-
-    /** The get methods return a copy, so the lists can be changed only in this class. */
     public List<Student> getStudents() {
         return new ArrayList<>(students);
     }
@@ -62,8 +54,6 @@ public class DataStore {
         students.remove(student);
         dataChanged();
     }
-
-    // ----- instructors -----
 
     public List<Instructor> getInstructors() {
         return new ArrayList<>(instructors);
@@ -97,8 +87,6 @@ public class DataStore {
         dataChanged();
     }
 
-    // ----- courses -----
-
     public List<Course> getCourses() {
         return new ArrayList<>(courses);
     }
@@ -130,8 +118,6 @@ public class DataStore {
         dataChanged();
     }
 
-    // ----- registrations -----
-
     public List<Registration> getRegistrations() {
         return new ArrayList<>(registrations);
     }
@@ -145,8 +131,6 @@ public class DataStore {
         registrations.remove(registration);
         dataChanged();
     }
-
-    // ----- observer -----
 
     public void addListener(DataListener listener) {
         listeners.add(listener);

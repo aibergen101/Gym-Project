@@ -1,10 +1,6 @@
 package model;
 
-/**
- * Base class of the Course module. Every course has one instructor.
- *
- * @author Nurmukhammed Zholymbek
- */
+/** @author Nurmukhammed Zholymbek */
 public abstract class Course implements CsvRecord {
 
     private String code;
@@ -19,7 +15,6 @@ public abstract class Course implements CsvRecord {
         setInstructor(instructor);
     }
 
-    /** How many students can register for the course. */
     public abstract int getCapacity();
 
     public abstract String getType();
@@ -43,7 +38,7 @@ public abstract class Course implements CsvRecord {
         if (title == null || title.isBlank()) {
             throw new InvalidCourseException("Course title is empty.");
         }
-        if (title.contains(",")) { // comma is the separator in the file
+        if (title.contains(",")) {
             throw new InvalidCourseException("Course title cannot contain a comma.");
         }
         this.title = title.trim();
@@ -71,7 +66,6 @@ public abstract class Course implements CsvRecord {
         this.instructor = instructor;
     }
 
-    /** Text for the course list in the Registrations tab. */
     @Override
     public String toString() {
         return code + " " + title;
