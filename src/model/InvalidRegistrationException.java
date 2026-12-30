@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Wrong registration data, or a registration that breaks a rule.
+ * Wrong registration data.
  *
  * @author Nurmukhammed Zholymbek
  */
